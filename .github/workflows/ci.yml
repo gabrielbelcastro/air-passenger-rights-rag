@@ -40,7 +40,7 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - name: Embedding models cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .fastembed
           key: fastembed-gemma300m-minilm-v1
@@ -55,7 +55,7 @@ jobs:
         run: >-
           uv run python evals/run_retrieval.py --embed gemma minilm --ingest
           --gate-mode dense --min-hit-at-5 0.9 --out retrieval-ci.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: retrieval-eval
           path: retrieval-ci.json
@@ -90,7 +90,7 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         if: env.ANTHROPIC_API_KEY != ''
         with:
           path: .fastembed
@@ -100,7 +100,7 @@ jobs:
           uv sync --locked
           uv run aprag --embed gemma ingest
           uv run python evals/run_generation.py --backend api --workers 4 --out generation-ci.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.ANTHROPIC_API_KEY != ''
         with:
           name: generation-eval
