@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      generation:
+        description: "Also run the generation eval (calls the Anthropic API; ~41 questions with Haiku)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql+psycopg://aprag:aprag-ci@127.0.0.1:5432/aprag
+  FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: aprag
+          POSTGRES_PASSWORD: aprag-ci
+          POSTGRES_DB: aprag
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U aprag -d aprag"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Embedding models cache
+        uses: actions/cache@v4
+        with:
+          path: .fastembed
+          key: fastembed-gemma300m-minilm-v1
+      - run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Tests (unit + pgvector integration)
+        run: uv run pytest -q
+      - name: Retrieval eval (gate on hit@5)
+        run: >-
+          uv run python evals/run_retrieval.py --embed gemma minilm --ingest
+          --gate-mode dense --min-hit-at-5 0.9 --out retrieval-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-eval
+          path: retrieval-ci.json
+
+  generation:
+    # Manual only: it spends API credit. Skipped when the repository has no ANTHROPIC_API_KEY secret.
+    if: github.event_name == 'workflow_dispatch' && inputs.generation
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      APRAG_LLM_BACKEND: api
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: aprag
+          POSTGRES_PASSWORD: aprag-ci
+          POSTGRES_DB: aprag
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U aprag -d aprag"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - name: Check for the API key
+        if: env.ANTHROPIC_API_KEY == ''
+        run: echo "::notice::ANTHROPIC_API_KEY secret not set; skipping the generation eval."
+      - uses: actions/checkout@v5
+        if: env.ANTHROPIC_API_KEY != ''
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - uses: actions/cache@v4
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          path: .fastembed
+          key: fastembed-gemma300m-minilm-v1
+      - if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          uv sync --locked
+          uv run aprag --embed gemma ingest
+          uv run python evals/run_generation.py --backend api --workers 4 --out generation-ci.json
+      - uses: actions/upload-artifact@v4
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          name: generation-eval
+          path: generation-ci.json

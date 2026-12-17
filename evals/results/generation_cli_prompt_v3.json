@@ -1,0 +1,1362 @@
+{
+  "date": "2026-12-17T17:51:56+00:00",
+  "backend": "claude-cli",
+  "model": "claude-haiku-5-5",
+  "embedding": "google/embeddinggemma-300m",
+  "mode": "dense",
+  "k": 5,
+  "grader": true,
+  "prompt_version": "v3",
+  "workers": 1,
+  "usd_brl": 5.51,
+  "cli_baseline_input_tokens": 11439,
+  "summary": {
+    "n_in_scope": 35,
+    "n_out_of_scope": 6,
+    "answer_rate": 0.9428571428571428,
+    "correct_citation_rate": 1.0,
+    "correct_citation_over_all_in_scope": 0.9428571428571428,
+    "grounded_citation_rate": 1.0,
+    "key_fact_recall": 0.9142857142857143,
+    "abstention_recall": 1.0,
+    "false_abstention_rate": 0.05714285714285714,
+    "latency_p50_s": 7.656748800000059,
+    "latency_p95_s": 13.515653200000088,
+    "llm_calls_mean": 1.9268292682926829,
+    "input_tokens_mean": 2628.609756097561,
+    "output_tokens_mean": 485.6341463414634,
+    "cost_brl_per_question": 0.0027862860487804877,
+    "cost_brl_per_1000_questions": 2.7862860487804877,
+    "estimated": true
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "Comprei uma passagem ontem e me arrependi. Posso desistir sem pagar multa?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, mas só se a desistência ocorrer em até 24 horas a contar do recebimento do comprovante, sem qualquer ônus (Art. 11). Como a compra foi ontem, confira a hora em que o comprovante chegou, porque o prazo pode já estar perto do fim. A regra também só vale se a compra tiver sido feita com pelo menos 7 dias de antecedência em relação à data de embarque (Art. 11, parágrafo único). Os trechos fornecidos não informam o que acontece fora dessas condições, então não consigo afirmar se a multa será cobrada nesse caso.",
+      "citations": [
+        "11"
+      ],
+      "retrieved": [
+        "art-11#1",
+        "art-19#1",
+        "art-31#1",
+        "art-29#1",
+        "art-3#1"
+      ],
+      "kept": [
+        "art-11#1",
+        "art-31#1",
+        "art-29#1",
+        "art-3#1"
+      ],
+      "latency_s": 17.904690400002437,
+      "llm_calls": 2,
+      "input_tokens": 2568,
+      "output_tokens": 996,
+      "cost_brl": 0.004158948,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Meu voo atrasou 3 horas. A companhia tem que me dar comida?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não, a companhia não é obrigada a fornecer alimentação para um atraso de 3 horas. Pelo Art. 27, II, a alimentação (crédito, refeição ou solução equivalente) é devida apenas nos casos de espera superior a 2 (duas) horas, e o seu atraso de 3 horas ultrapassa esse limite. Portanto, sim, você tem direito à alimentação adequada. A alimentação deve ser prestada dentro do território nacional, conforme o caput do Art. 27.",
+      "citations": [
+        "27"
+      ],
+      "retrieved": [
+        "art-21#2",
+        "art-21#1",
+        "art-30#1",
+        "art-27#1",
+        "art-32#1"
+      ],
+      "kept": [
+        "art-21#2",
+        "art-21#1",
+        "art-27#1"
+      ],
+      "latency_s": 7.656748800000059,
+      "llm_calls": 2,
+      "input_tokens": 3017,
+      "output_tokens": 204,
+      "cost_brl": 0.002224387,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "O voo atrasou mais de 4 horas. Quais opções a companhia aérea tem que me oferecer?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Quando o voo atrasa mais de 4 horas em relação ao horário contratado, a companhia deve oferecer três alternativas, e a escolha é do passageiro: reacomodação, reembolso ou execução do serviço por outra modalidade de transporte (Art. 21, I e caput). Se a companhia já souber dessa informação com antecedência, deve oferecer as alternativas imediatamente (Art. 21, parágrafo único). O reembolso pode ser integral, se pedido no aeroporto de origem, de escala ou conexão, com retorno ao aeroporto de origem nos dois últimos casos; ou proporcional ao trecho não utilizado, se o deslocamento já feito aproveitar ao passageiro (Art. 30). Os trechos não trazem prazos de reembolso nem valores de indenização por atraso.",
+      "citations": [
+        "21",
+        "30"
+      ],
+      "retrieved": [
+        "art-21#2",
+        "art-21#1",
+        "art-30#1",
+        "art-20#4",
+        "art-12#4"
+      ],
+      "kept": [
+        "art-21#2",
+        "art-21#1",
+        "art-30#1",
+        "art-20#4"
+      ],
+      "latency_s": 7.53693960000237,
+      "llm_calls": 2,
+      "input_tokens": 3144,
+      "output_tokens": 315,
+      "cost_brl": 0.002600169,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "Não me deixaram embarcar porque venderam mais assentos do que o avião tinha (overbooking). Tenho direito a alguma compensação em dinheiro?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, se você não aceitou ser reacomodado como voluntário, a preterição gera compensação financeira de 250 DES em voo doméstico e 500 DES em voo internacional, paga imediatamente por transferência bancária, voucher ou em espécie (Art. 24). Se você aceitou ser reacomodado mediante compensação negociada, isso não é preterição, e o valor é o acertado com a companhia, que pode condicionar o pagamento à assinatura de termo específico (Art. 23, §1º e §2º). Você também pode escolher entre reacomodação, reembolso ou outra modalidade de transporte (Art. 21), e o reembolso é integral se pedido no aeroporto de origem (Art. 30, I). Os trechos não informam a conversão de DES para reais, então não consigo calcular o valor em R$.",
+      "citations": [
+        "24",
+        "23",
+        "21",
+        "30"
+      ],
+      "retrieved": [
+        "art-23#1",
+        "art-30#1",
+        "art-31#1",
+        "art-24#1",
+        "art-21#2"
+      ],
+      "kept": [
+        "art-23#1",
+        "art-30#1",
+        "art-31#1",
+        "art-24#1",
+        "art-21#2"
+      ],
+      "latency_s": 11.277787800001533,
+      "llm_calls": 2,
+      "input_tokens": 3154,
+      "output_tokens": 1151,
+      "cost_brl": 0.004908859,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Depois que eu peço o reembolso da passagem, em quanto tempo a companhia tem que devolver o dinheiro?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Em até 7 (sete) dias, a contar da data da solicitação feita pelo passageiro (Art. 29), devendo ser observados os meios de pagamento usados na compra da passagem.\n\nNos casos de atraso, cancelamento, interrupção de serviço ou preterição, o reembolso é integral se pedido no aeroporto de origem, de escala ou conexão (com retorno ao aeroporto de origem nos dois últimos casos), e proporcional ao trecho não utilizado se o deslocamento já realizado aproveitar ao passageiro (Art. 30).",
+      "citations": [
+        "29",
+        "30"
+      ],
+      "retrieved": [
+        "art-29#1",
+        "art-31#1",
+        "art-30#1",
+        "art-11#1",
+        "art-32#1"
+      ],
+      "kept": [
+        "art-29#1",
+        "art-30#1"
+      ],
+      "latency_s": 6.760933400000795,
+      "llm_calls": 2,
+      "input_tokens": 2319,
+      "output_tokens": 221,
+      "cost_brl": 0.001886624,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Minha mala sumiu num voo dentro do Brasil. Em quanto tempo a empresa tem que me devolver?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Para extravio de bagagem despachada em voo doméstico, a empresa deve restituir a bagagem em até 7 (sete) dias, no local indicado pelo passageiro (Art. 32, § 2º, I). Se a bagagem não for localizada nesse prazo, a empresa deve indenizar o passageiro em até 7 (sete) dias (Art. 32, § 3º). Para ter o direito, o passageiro deve fazer o protesto junto ao transportador de imediato, assim que constatar o extravio (Art. 32, § 1º). Se você estiver fora do seu domicílio, também cabe ressarcimento de despesas, em até 7 dias após a apresentação dos comprovantes (Art. 33, caput e § 1º).",
+      "citations": [
+        "32",
+        "33"
+      ],
+      "retrieved": [
+        "art-32#1",
+        "art-33#1",
+        "art-32#2",
+        "art-33#2",
+        "art-29#1"
+      ],
+      "kept": [
+        "art-32#1",
+        "art-33#1"
+      ],
+      "latency_s": 6.987555899999279,
+      "llm_calls": 2,
+      "input_tokens": 2672,
+      "output_tokens": 279,
+      "cost_brl": 0.002240917,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Se a bagagem extraviada for de um voo internacional, qual é o prazo para a companhia restituir?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Para voo internacional, a companhia deve restituir a bagagem extraviada em até 21 (vinte e um) dias, no local indicado pelo passageiro (Art. 32, § 2º, II). Se a bagagem não for localizada nesse prazo, o transportador deve indenizar o passageiro em até 7 (sete) dias (Art. 32, § 3º). A restituição depende de o passageiro ter feito o protesto de imediato junto ao transportador (Art. 32, § 1º).",
+      "citations": [
+        "32"
+      ],
+      "retrieved": [
+        "art-32#1",
+        "art-33#1",
+        "art-32#2",
+        "art-33#2",
+        "art-29#1"
+      ],
+      "kept": [
+        "art-32#1",
+        "art-32#2"
+      ],
+      "latency_s": 6.87593989999732,
+      "llm_calls": 2,
+      "input_tokens": 2629,
+      "output_tokens": 194,
+      "cost_brl": 0.0019830489999999997,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "Quantos quilos de bagagem de mão eu posso levar no mínimo?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Pelo Art. 14, o transportador deve permitir a franquia mínima de 10 (dez) quilos de bagagem de mão por passageiro, conforme as dimensões e a quantidade de peças definidas no contrato de transporte. Art. 14, §1º: bagagem de mão é a transportada na cabine, sob responsabilidade do passageiro. Art. 14, §2º: o transportador pode restringir peso e conteúdo da bagagem de mão por motivo de segurança ou capacidade da aeronave. Ou seja, 10 kg é o mínimo, mas esse limite pode ser restringido pelas razões do §2º.",
+      "citations": [
+        "14"
+      ],
+      "retrieved": [
+        "art-14#1",
+        "art-17#2",
+        "art-15#1",
+        "art-13#1",
+        "art-17#1"
+      ],
+      "kept": [
+        "art-14#1",
+        "art-15#1"
+      ],
+      "latency_s": 7.5108833000012964,
+      "llm_calls": 2,
+      "input_tokens": 2377,
+      "output_tokens": 244,
+      "cost_brl": 0.001981947,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Meu nome saiu escrito errado na passagem. A companhia pode me cobrar para corrigir?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não. O erro no nome, sobrenome ou agnome deve ser corrigido pelo transportador sem ônus ao passageiro (Art. 8º, caput). A correção deve ser pedida até o momento do check-in (Art. 8º, § 1º). Há uma exceção só para voo internacional em interline, em que os custos podem ser repassados ao passageiro, mas não quando o erro decorrer de fato imputado ao transportador (Art. 8º, §§ 2º e 3º). A correção do nome não altera o caráter pessoal e intransferível da passagem (Art. 8º, § 4º).",
+      "citations": [
+        "8"
+      ],
+      "retrieved": [
+        "art-8#1",
+        "art-10#1",
+        "art-19#1",
+        "art-31#1",
+        "art-11#1"
+      ],
+      "kept": [
+        "art-8#1"
+      ],
+      "latency_s": 7.730758800000331,
+      "llm_calls": 2,
+      "input_tokens": 2170,
+      "output_tokens": 229,
+      "cost_brl": 0.001826565,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "A companhia mudou o horário do meu voo de forma programada. Com quanta antecedência ela precisa me avisar?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "A companhia precisa avisar com antecedência mínima de 72 (setenta e duas) horas, para alterações programadas de horário ou itinerário (Art. 12, caput). Se a informação chegar em prazo menor que isso, o passageiro tem direito a escolher entre reacomodação e reembolso integral (Art. 12, § 1º, I). Os trechos não informam o valor de mudança de horário que dispensa essas medidas, apenas que o passageiro pode recusar o novo horário quando a alteração de partida ou chegada supera 30 minutos em voos domésticos e 1 hora em internacionais (Art. 12, II).",
+      "citations": [
+        "12"
+      ],
+      "retrieved": [
+        "art-12#3",
+        "art-12#2",
+        "art-12#1",
+        "art-12#4",
+        "art-10#1"
+      ],
+      "kept": [
+        "art-12#3",
+        "art-12#2",
+        "art-12#1",
+        "art-12#4"
+      ],
+      "latency_s": 8.934905400001298,
+      "llm_calls": 2,
+      "input_tokens": 2913,
+      "output_tokens": 536,
+      "cost_brl": 0.003081743,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Mudaram o horário do meu voo nacional em duas horas e eu não concordo. Posso pedir o dinheiro de volta inteiro?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, você pode escolher o reembolso integral, mas ele não é automático: a alternativa é sua. Pelo Art. 12, §1º, II, quando o horário de partida ou de chegada muda mais de 30 minutos em voo doméstico e você não concorda com a mudança, a empresa deve oferecer reacomodação e reembolso integral, cabendo a escolha ao passageiro. O mesmo vale se a alteração for comunicada em prazo inferior a 72 horas de antecedência (Art. 12, §1º, I). Os trechos não dizem em que prazo ou em que aeroporto você deve pedir o reembolso nesse caso específico; o Art. 30, I, que trata do reembolso integral no aeroporto de origem, cuida de atraso, cancelamento, interrupção ou preterição.",
+      "citations": [
+        "12",
+        "30"
+      ],
+      "retrieved": [
+        "art-12#3",
+        "art-12#2",
+        "art-12#4",
+        "art-30#1",
+        "art-21#2"
+      ],
+      "kept": [
+        "art-12#3",
+        "art-12#2",
+        "art-12#4",
+        "art-30#1"
+      ],
+      "latency_s": 13.900481699998636,
+      "llm_calls": 2,
+      "input_tokens": 3063,
+      "output_tokens": 1646,
+      "cost_brl": 0.006222442999999999,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "Em que situação a companhia aérea tem que pagar hotel para o passageiro?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "A companhia tem que pagar hotel quando houver necessidade de pernoite e a espera for superior a 4 (quatro) horas (Art. 27, III). A hospedagem inclui o transporte de ida e volta entre o aeroporto e o local de hospedagem (Art. 27, III). O transportador pode deixar de oferecer hospedagem ao passageiro que reside na localidade do aeroporto de origem, mas deve então pagar o transporte de ida e volta entre o aeroporto e a residência (Art. 27, §1º). Os trechos fornecidos não dizem em que condições o reembolso alternativo previsto no Art. 27-B substitui a hospedagem.",
+      "citations": [
+        "27",
+        "27-B"
+      ],
+      "retrieved": [
+        "art-27#2",
+        "art-27#1",
+        "art-27-b#1",
+        "art-10#1",
+        "art-21#1"
+      ],
+      "kept": [
+        "art-27#2",
+        "art-27#1",
+        "art-27-b#1"
+      ],
+      "latency_s": 8.733095900002809,
+      "llm_calls": 2,
+      "input_tokens": 2950,
+      "output_tokens": 554,
+      "cost_brl": 0.00315172,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Eu moro na cidade do aeroporto e meu voo foi cancelado à noite. A companhia tem que pagar hotel para mim?",
+      "should_abstain": false,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-30#1",
+        "art-21#1",
+        "art-21#2",
+        "art-25-b#2",
+        "art-25-b#1"
+      ],
+      "kept": [
+        "art-21#1"
+      ],
+      "latency_s": 10.400914300000295,
+      "llm_calls": 2,
+      "input_tokens": 2378,
+      "output_tokens": 815,
+      "cost_brl": 0.003555603,
+      "estimated": true,
+      "correct_citation": false,
+      "key_fact_recall": 0.0,
+      "grounded": []
+    },
+    {
+      "id": "q14",
+      "question": "Não usei o voo de ida. A companhia pode cancelar minha passagem de volta?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, a companhia pode cancelar o trecho de volta, mas só se você não usar o trecho de ida (Art. 19, caput). A regra vale para passagens do tipo ida e volta.\n\nVocê evita o cancelamento se informar à companhia, até o horário originalmente contratado para o trecho de ida do voo doméstico, que deseja usar a volta (Art. 19, parágrafo único). Essa comunicação não pode gerar multa contratual.",
+      "citations": [
+        "19"
+      ],
+      "retrieved": [
+        "art-19#1",
+        "art-30#1",
+        "art-11#1",
+        "art-21#1",
+        "art-31#1"
+      ],
+      "kept": [
+        "art-19#1"
+      ],
+      "latency_s": 7.5851003999996465,
+      "llm_calls": 2,
+      "input_tokens": 2075,
+      "output_tokens": 341,
+      "cost_brl": 0.0020827800000000002,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "A multa para cancelar a passagem pode ser maior do que o valor que eu paguei pelo voo?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não há um trecho que permita multa maior que o valor pago: o Art. 9 diz que \"as multas contratuais não poderão ultrapassar o valor dos serviços de transporte aéreo\". O limite vale para a multa contratual, e o Parágrafo único do Art. 9 exclui da base de cálculo as tarifas aeroportuárias e os valores devidos a entes governamentais. O Art. 3 manda o transportador oferecer ao menos uma opção em que a multa de reembolso ou remarcação não passe de 5% do valor dos serviços de transporte aéreo. Os trechos fornecidos não tratam de cancelamento sem multa nem de prazos, então não cobrem essas partes.",
+      "citations": [
+        "9",
+        "3"
+      ],
+      "retrieved": [
+        "art-3#1",
+        "art-9#1",
+        "art-10#1",
+        "art-24#1",
+        "art-19#1"
+      ],
+      "kept": [
+        "art-3#1",
+        "art-9#1",
+        "art-10#1"
+      ],
+      "latency_s": 6.866419699999824,
+      "llm_calls": 2,
+      "input_tokens": 2388,
+      "output_tokens": 269,
+      "cost_brl": 0.002056883,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "Pedi reembolso e a companhia quer me dar crédito para outra viagem em vez de dinheiro. Ela pode fazer isso?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não, a companhia não pode oferecer crédito no lugar do reembolso sem a sua concordância: o reembolso pode ser feito em crédito para compra de passagem, mas somente mediante a sua concordância (Art. 31). Se você aceitar o crédito, ele deve ser informado por escrito, em meio físico ou eletrônico, com a validade, e pode ser usado livremente, inclusive para comprar passagem para terceiros (Art. 31, §§ 1º e 2º). O reembolso em si deve ser pago em até 7 dias a contar da sua solicitação, pelos meios de pagamento usados na compra (Art. 29). Os trechos fornecidos não tratam de prazos ou regras específicas para o crédito além da validade informada.",
+      "citations": [
+        "31",
+        "29"
+      ],
+      "retrieved": [
+        "art-31#1",
+        "art-30#1",
+        "art-29#1",
+        "art-27-b#2",
+        "art-10#1"
+      ],
+      "kept": [
+        "art-31#1",
+        "art-30#1",
+        "art-29#1"
+      ],
+      "latency_s": 7.395268700001907,
+      "llm_calls": 2,
+      "input_tokens": 2524,
+      "output_tokens": 286,
+      "cost_brl": 0.0021786540000000004,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "Que documento uma criança de 10 anos precisa apresentar para embarcar num voo nacional?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Para voo doméstico, a criança de 10 anos pode embarcar apresentando a certidão de nascimento, em vez de documento de identificação com foto (Art. 16, §3º). Essa admissão segue os requisitos da Lei nº 8.069/1990 (ECA), mas os trechos fornecidos não detalham quais são esses requisitos. O documento de identificação civil do caput do Art. 16 é a regra geral para passageiros, e o §3º é a exceção para menores de 12 anos.",
+      "citations": [
+        "16"
+      ],
+      "retrieved": [
+        "art-16#2",
+        "art-16#1",
+        "art-6#1",
+        "art-18#1",
+        "art-8#1"
+      ],
+      "kept": [
+        "art-16#2",
+        "art-16#1",
+        "art-18#1"
+      ],
+      "latency_s": 10.399605099999462,
+      "llm_calls": 2,
+      "input_tokens": 3024,
+      "output_tokens": 800,
+      "cost_brl": 0.003870224,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "Roubaram minha carteira com os documentos. Consigo embarcar num voo doméstico mesmo assim?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, em voo doméstico, desde que você apresente Boletim de Ocorrência emitido por autoridade de segurança pública competente, pois ele deve ser aceito no lugar do documento furtado, roubado ou extraviado (Art. 16, § 4º). O Art. 16 exige, em regra, documento de identificação civil com fé pública e validade em todo o território brasileiro para o embarque (Art. 16, caput). Os trechos fornecidos não dizem quais outros requisitos o BO precisa atender nem como a companhia confere a identidade, então vale confirmar isso com ela antes de viajar.",
+      "citations": [
+        "16"
+      ],
+      "retrieved": [
+        "art-16#2",
+        "art-16#1",
+        "art-32#1",
+        "art-33#1",
+        "art-33#2"
+      ],
+      "kept": [
+        "art-16#2",
+        "art-16#1"
+      ],
+      "latency_s": 10.849704500000371,
+      "llm_calls": 2,
+      "input_tokens": 2818,
+      "output_tokens": 1039,
+      "cost_brl": 0.004415163,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "Minha mala chegou rasgada. Qual é o prazo para eu reclamar com a companhia?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Para bagagem despachada que chega violada ou avariada, o protesto deve ser feito junto à companhia em até 7 (sete) dias do recebimento (Art. 32, § 4º). Se você não protestar nesse prazo, o recebimento sem protesto presume que a bagagem foi entregue em bom estado (Art. 32, caput). Após o protesto, a companhia tem 7 (sete) dias para reparar, substituir ou indenizar (Art. 32, § 5º). O prazo geral de 10 (dez) dias para resolver reclamações vale apenas quando a Resolução não fixa um prazo específico (Art. 38). Os trechos fornecidos não informam a forma do protesto nem como ele deve ser registrado.",
+      "citations": [
+        "32",
+        "38"
+      ],
+      "retrieved": [
+        "art-32#2",
+        "art-32#1",
+        "art-33#1",
+        "art-33#2",
+        "art-38#1"
+      ],
+      "kept": [
+        "art-32#2",
+        "art-32#1",
+        "art-38#1"
+      ],
+      "latency_s": 6.407961400000204,
+      "llm_calls": 2,
+      "input_tokens": 2700,
+      "output_tokens": 280,
+      "cost_brl": 0.0022591,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "Vou despachar equipamentos caros na mala. Como garanto uma indenização maior se ela se perder?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim: faça a declaração especial de valor no despacho da bagagem, se os bens ultrapassarem o limite de indenização de 1.131 DES (Art. 17). O formulário é fornecido pelo transportador, você recebe uma via, e a declaração serve para declarar o valor da bagagem e aumentar a indenização em caso de extravio ou violação (Art. 17, §§ 1º e 2º). No transporte internacional, valem outros limites, conforme o tratado aplicável, que devem ser informados a você (Art. 17, §3º). Se a bagagem se perder, faça o protesto de imediato junto ao transportador (Art. 32, §1º), que deve restituí-la em até 7 dias (voo doméstico) ou 21 dias (internacional) e, não localizada, indenizá-la em até 7 dias depois desse prazo (Art. 32, §§ 2º e 3º). Os trechos não informam como o valor da indenização declarada é calculado.",
+      "citations": [
+        "17",
+        "32"
+      ],
+      "retrieved": [
+        "art-17#1",
+        "art-17#2",
+        "art-33#1",
+        "art-32#1",
+        "art-32#2"
+      ],
+      "kept": [
+        "art-17#1",
+        "art-17#2",
+        "art-32#1",
+        "art-32#2"
+      ],
+      "latency_s": 11.55781449999995,
+      "llm_calls": 2,
+      "input_tokens": 3372,
+      "output_tokens": 1397,
+      "cost_brl": 0.005706707,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "Minha mala não chegou, eu estava fora da minha cidade e tive que comprar roupas. A companhia tem que me ressarcir?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim. Se a bagagem despachada extraviada deixa o passageiro fora do seu domicílio, o transportador deve ressarcir as despesas que ele tiver com a compra de itens essenciais, como roupas (Art. 33, caput). O ressarcimento deve ser feito em até 7 dias contados da apresentação dos comprovantes das despesas (Art. 33, § 1º). Os limites diários do ressarcimento são definidos pelas regras contratuais da companhia (Art. 33, § 2º). Para isso, é preciso protestar o extravio junto ao transportador de imediato (Art. 32, § 1º). Se a bagagem não for encontrada, o valor do ressarcimento pode ser descontado da indenização final, e a companhia pode oferecer créditos em vez de dinheiro, a critério do passageiro (Art. 33, § 3º, I e § 4º).",
+      "citations": [
+        "33",
+        "32"
+      ],
+      "retrieved": [
+        "art-32#1",
+        "art-33#1",
+        "art-32#2",
+        "art-33#2",
+        "art-30#1"
+      ],
+      "kept": [
+        "art-32#1",
+        "art-33#1",
+        "art-33#2"
+      ],
+      "latency_s": 8.823286099999677,
+      "llm_calls": 2,
+      "input_tokens": 2888,
+      "output_tokens": 571,
+      "cost_brl": 0.0031643929999999997,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "Em quanto tempo a companhia aérea tem que resolver uma reclamação minha?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "A companhia aérea tem até 10 (dez) dias para resolver uma reclamação sua, contados do registro dela (Art. 38). Quando a manifestação é encaminhada pelo sistema eletrônico de atendimento da ANAC, a companhia também tem 10 (dez) dias para responder (Art. 39). O Art. 38 ressalva que prazos específicos previstos na própria Resolução podem valer no lugar desse prazo geral, o que os trechos fornecidos não detalham.",
+      "citations": [
+        "38",
+        "39"
+      ],
+      "retrieved": [
+        "art-38#1",
+        "art-32#1",
+        "art-32#2",
+        "art-39#1",
+        "art-37#2"
+      ],
+      "kept": [
+        "art-38#1",
+        "art-39#1"
+      ],
+      "latency_s": 6.402200799999264,
+      "llm_calls": 2,
+      "input_tokens": 2059,
+      "output_tokens": 195,
+      "cost_brl": 0.0016717339999999998,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "A companhia é obrigada a ter atendimento presencial no aeroporto? Em que horário?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim. A companhia é obrigada a prestar atendimento presencial no aeroporto para tratar de pedidos de informação, dúvida e reclamação do usuário, inclusive sobre atraso, cancelamento, interrupção de serviço e preterição (Art. 37, caput). O atendimento deve funcionar por no mínimo 2 horas antes de cada decolagem e 2 horas após cada pouso, e permanecer enquanto houver operação e necessidade nos casos de atraso, cancelamento, interrupção de serviço e preterição (Art. 37, § 2º). Pode ser em local apartado e identificado ou no próprio balcão de check-in, a critério do transportador (Art. 37, § 1º).",
+      "citations": [
+        "37"
+      ],
+      "retrieved": [
+        "art-37#2",
+        "art-37#1",
+        "art-12#3",
+        "art-12#4",
+        "art-18#2"
+      ],
+      "kept": [
+        "art-37#2",
+        "art-37#1"
+      ],
+      "latency_s": 6.55203370000163,
+      "llm_calls": 2,
+      "input_tokens": 2489,
+      "output_tokens": 271,
+      "cost_brl": 0.002118044,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "Perdi minha conexão porque o primeiro voo da companhia atrasou. O que ela tem que fazer?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "A companhia deve oferecer as alternativas de reacomodação, reembolso ou execução do serviço por outra modalidade de transporte, e a escolha é do passageiro, quando há perda de voo subsequente em voo com conexão e a causa da perda é do transportador (Art. 21, IV). Como o atraso do primeiro voo é o que causou a perda, a companhia deve oferecer essas opções, mas o trecho só cobre o caso de atraso maior que quatro horas (Art. 21, I); para atrasos menores, os trechos fornecidos não dizem se essas alternativas são devidas. A companhia também deve informar o passageiro sobre o atraso de forma clara e acessível, assim que tiver conhecimento, mantendo as informações atualizadas e indicando a data e o horário da última atualização nos canais digitais (Art. 20, caput e § 3º). Se você pedir, o motivo do atraso deve ser informado por escrito (Art. 20, § 2º).",
+      "citations": [
+        "21",
+        "20"
+      ],
+      "retrieved": [
+        "art-21#1",
+        "art-20#4",
+        "art-20#2",
+        "art-20#1",
+        "art-20#5"
+      ],
+      "kept": [
+        "art-21#1",
+        "art-20#4",
+        "art-20#2",
+        "art-20#1",
+        "art-20#5"
+      ],
+      "latency_s": 7.584291099999973,
+      "llm_calls": 2,
+      "input_tokens": 3618,
+      "output_tokens": 368,
+      "cost_brl": 0.003007358,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "Meu voo foi cancelado no aeroporto de conexão e eu desisti da viagem. Recebo o valor da passagem inteiro?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não necessariamente. O reembolso pode ser integral se você pedir no aeroporto de conexão e o transportador garantir seu retorno ao aeroporto de origem (Art. 30, I). Se não houver essa garantia, o reembolso é proporcional ao trecho não utilizado, desde que o deslocamento já feito aproveite a você (Art. 30, II). Em caso de cancelamento, a escolha entre reacomodação, reembolso ou outra modalidade de transporte é sua (Art. 21, II). Os trechos não dizem como o valor proporcional é calculado.",
+      "citations": [
+        "30",
+        "21"
+      ],
+      "retrieved": [
+        "art-30#1",
+        "art-21#1",
+        "art-24#1",
+        "art-19#1",
+        "art-10#1"
+      ],
+      "kept": [
+        "art-30#1",
+        "art-21#1",
+        "art-10#1"
+      ],
+      "latency_s": 9.151309500000934,
+      "llm_calls": 2,
+      "input_tokens": 2708,
+      "output_tokens": 726,
+      "cost_brl": 0.003492238,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "O preço anunciado da passagem pode deixar de fora as taxas do aeroporto?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "O preço anunciado não pode deixar de fora as tarifas aeroportuárias: o valor total da passagem deve ser apresentado e compõe-se, entre outros itens, de tarifas aeroportuárias (Art. 4º, §1º, II). Além disso, na comercialização, antes do pagamento, o transportador deve informar o valor total em moeda nacional, com discriminação de todos os itens do Art. 4º, §1º (Art. 5º, I). Os trechos fornecidos não dizem se há exceção para serviços opcionais, que só entram no valor final quando contratados ativamente (Art. 4º, §2º).",
+      "citations": [
+        "4",
+        "5"
+      ],
+      "retrieved": [
+        "art-10#1",
+        "art-4#1",
+        "art-5#1",
+        "art-2#1",
+        "art-3#1"
+      ],
+      "kept": [
+        "art-10#1",
+        "art-4#1",
+        "art-5#1"
+      ],
+      "latency_s": 8.938007200002176,
+      "llm_calls": 2,
+      "input_tokens": 2859,
+      "output_tokens": 633,
+      "cost_brl": 0.003319224,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "No site, o seguro viagem já veio marcado na compra da passagem. A companhia pode cobrar isso?",
+      "should_abstain": false,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-10#1",
+        "art-5#3",
+        "art-4#1",
+        "art-31#1",
+        "art-11#1"
+      ],
+      "kept": [
+        "art-10#1",
+        "art-5#3",
+        "art-4#1",
+        "art-11#1"
+      ],
+      "latency_s": 7.3079863999992085,
+      "llm_calls": 2,
+      "input_tokens": 3085,
+      "output_tokens": 31,
+      "cost_brl": 0.0017852400000000002,
+      "estimated": true,
+      "correct_citation": false,
+      "key_fact_recall": 0.0,
+      "grounded": []
+    },
+    {
+      "id": "q28",
+      "question": "O aeroporto estava sem restaurante funcionando. A companhia pode, em vez de me dar o voucher de comida, só me reembolsar o que eu gastei?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, mas só em circunstâncias específicas. O Art. 27-B permite que o transportador, excepcionalmente, troque a assistência material por reembolso das despesas quando limitações da infraestrutura aeroportuária, indisponibilidade comprovada de fornecedores locais ou outras situações emergenciais imprevisíveis inviabilizarem o fornecimento (Art. 27-B). O reembolso cobre alimentação, transporte e hospedagem, desde que sejam despesas necessárias, razoáveis e comprovadamente realizadas por você (Art. 27-B). A companhia deve pagar em até 7 dias após a apresentação dos comprovantes (Art. 27-B, parágrafo único). Os trechos não dizem se a falta de restaurante funcionando se enquadra nessas situações, então isso depende da análise do caso concreto.",
+      "citations": [
+        "27-B"
+      ],
+      "retrieved": [
+        "art-30#1",
+        "art-27-b#1",
+        "art-27-b#2",
+        "art-31#1",
+        "art-29#1"
+      ],
+      "kept": [
+        "art-27-b#1",
+        "art-27-b#2"
+      ],
+      "latency_s": 8.112850900000922,
+      "llm_calls": 2,
+      "input_tokens": 2465,
+      "output_tokens": 581,
+      "cost_brl": 0.0029588699999999997,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "A companhia aérea responde pelos danos de um atraso causado por força maior, como uma tempestade?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Não. Pelos trechos fornecidos, a companhia não responde pelos danos de atraso ou cancelamento decorrentes de caso fortuito ou força maior, que são hipóteses excludentes de sua responsabilidade civil (Art. 25-B). Essa exclusão segue o disposto na Lei nº 7.565/1986, que os trechos apenas citam sem reproduzir. Os trechos também não detalham quais eventos se enquadram como força maior, nem se a tempestade, neste caso concreto, configura tal hipótese.",
+      "citations": [
+        "25-B"
+      ],
+      "retrieved": [
+        "art-25-b#2",
+        "art-25-b#1",
+        "art-30#1",
+        "art-21#1",
+        "art-21#2"
+      ],
+      "kept": [
+        "art-25-b#2",
+        "art-25-b#1"
+      ],
+      "latency_s": 8.267600300001504,
+      "llm_calls": 2,
+      "input_tokens": 2689,
+      "output_tokens": 577,
+      "cost_brl": 0.003071274,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "A companhia tem que me avisar antes da compra que o voo pode atrasar por motivos operacionais?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, a companhia deve avisar antes da compra que a prestação do serviço está sujeita a fatores operacionais e a exigências de segurança, que podem causar atrasos, interrupções ou cancelamentos (Art. 25-A). Esse aviso deve ser dado previamente à contratação, de forma ostensiva e em linguagem de fácil compreensão, para que o passageiro possa planejar a viagem (Art. 25-A, parágrafo único). Os trechos fornecidos não dizem qual a forma exata do aviso nem quais sanções se aplicam caso ele não seja dado.",
+      "citations": [
+        "25-A"
+      ],
+      "retrieved": [
+        "art-25-a#1",
+        "art-20#2",
+        "art-20#4",
+        "art-20#1",
+        "art-20#5"
+      ],
+      "kept": [
+        "art-25-a#1",
+        "art-20#4"
+      ],
+      "latency_s": 13.515653200000088,
+      "llm_calls": 2,
+      "input_tokens": 2820,
+      "output_tokens": 578,
+      "cost_brl": 0.00314621,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q31",
+      "question": "Quais informações a companhia tem que passar quando o voo está atrasado?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Quando o voo atrasa, a companhia deve informar o passageiro de forma clara e acessível, assim que tiver conhecimento da ocorrência, inclusive por canais digitais, e manter as informações atualizadas enquanto durar o problema (Art. 20). No mínimo, a informação deve conter: a situação da ocorrência e a previsão atualizada de partida, quando conhecida (Art. 20, §1º, I); as alternativas de reacomodação e, quando cabíveis, as opções de reembolso ou de outra modalidade de transporte (Art. 20, §1º, II); e os procedimentos para obter a assistência material prevista na Resolução (Art. 20, §1º, III). Em canais digitais, a data e o horário da última atualização devem ser indicados (Art. 20, §3º). O motivo do atraso deve ser dado por escrito quando o passageiro solicitar (Art. 20, §2º).",
+      "citations": [
+        "20"
+      ],
+      "retrieved": [
+        "art-20#2",
+        "art-20#4",
+        "art-20#1",
+        "art-20#5",
+        "art-20#3"
+      ],
+      "kept": [
+        "art-20#2",
+        "art-20#4",
+        "art-20#1",
+        "art-20#5",
+        "art-20#3"
+      ],
+      "latency_s": 6.823771100000158,
+      "llm_calls": 2,
+      "input_tokens": 3746,
+      "output_tokens": 349,
+      "cost_brl": 0.0030255410000000005,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "Passageiro com deficiência tem direito a hospedagem mesmo quando não precisa passar a noite?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim, o passageiro com deficiência ou mobilidade reduzida e seus acompanhantes têm direito à hospedagem mesmo sem necessidade de pernoite, pois a exigência de pernoite não se aplica a eles (Art. 27, §2º). A hospedagem, com o transporte de ida e volta, continua limitada aos casos de espera superior a 4 horas (Art. 27, III). O §2º admite substituir a hospedagem por acomodação adequada às necessidades do passageiro, desde que haja concordância expressa dele ou do acompanhante (Art. 27, §2º). Os trechos fornecidos não dizem como essa acomodação alternativa deve ser oferecida.",
+      "citations": [
+        "27"
+      ],
+      "retrieved": [
+        "art-27#3",
+        "art-27#2",
+        "art-27#1",
+        "art-27-b#1",
+        "art-27#4"
+      ],
+      "kept": [
+        "art-27#3",
+        "art-27#1"
+      ],
+      "latency_s": 10.37463310000021,
+      "llm_calls": 2,
+      "input_tokens": 2696,
+      "output_tokens": 934,
+      "cost_brl": 0.004058666,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "q33",
+      "question": "Qual é o valor da multa que a companhia aérea pode levar por descumprir essas regras?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "O valor da multa não consta dos trechos fornecidos. O Art. 43 diz que descumprir a Resolução é infração sujeita aos valores fixados na tabela do Anexo, mas esse Anexo não foi enviado. O Art. 9 trata de multas contratuais cobradas do passageiro, limitadas ao valor dos serviços de transporte, e não da sanção aplicável à companhia. Para o valor, é preciso consultar o Anexo da Resolução ANAC nº 400/2016.",
+      "citations": [
+        "43",
+        "9"
+      ],
+      "retrieved": [
+        "art-9#1",
+        "art-18#2",
+        "art-18#3",
+        "art-3#1",
+        "art-43#1"
+      ],
+      "kept": [
+        "art-9#1",
+        "art-43#1"
+      ],
+      "latency_s": 9.714784599997074,
+      "llm_calls": 2,
+      "input_tokens": 2223,
+      "output_tokens": 697,
+      "cost_brl": 0.0031451079999999998,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 0.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "Por quanto tempo vale uma passagem comprada sem data marcada para usar?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Uma passagem emitida sem data pré-definida para utilização tem validade de 1 (um) ano, contado a partir da emissão (Art. 7). O comprovante deve informar o prazo de validade da passagem (Art. 6, inciso V).",
+      "citations": [
+        "7",
+        "6"
+      ],
+      "retrieved": [
+        "art-7#1",
+        "art-11#1",
+        "art-6#1",
+        "art-19#1",
+        "art-29#1"
+      ],
+      "kept": [
+        "art-7#1",
+        "art-6#1"
+      ],
+      "latency_s": 8.120255600002565,
+      "llm_calls": 2,
+      "input_tokens": 2035,
+      "output_tokens": 247,
+      "cost_brl": 0.00180177,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q35",
+      "question": "A companhia é obrigada a vender alguma opção de passagem com multa de remarcação baixa?",
+      "should_abstain": false,
+      "abstained": false,
+      "answer": "Sim. A companhia deve oferecer ao passageiro, pelo menos, uma opção de passagem em que a multa por reembolso ou remarcação não ultrapasse 5% do valor total dos serviços de transporte aéreo (Art. 3). A regra se aplica \"observado o disposto nos arts. 11 e 29, parágrafo único\", mas esses artigos não foram fornecidos, então não posso detalhar as exceções.",
+      "citations": [
+        "3"
+      ],
+      "retrieved": [
+        "art-3#1",
+        "art-10#1",
+        "art-5#3",
+        "art-5#2",
+        "art-5#1"
+      ],
+      "kept": [
+        "art-3#1",
+        "art-5#3"
+      ],
+      "latency_s": 7.661022899999807,
+      "llm_calls": 2,
+      "input_tokens": 2429,
+      "output_tokens": 371,
+      "cost_brl": 0.002360484,
+      "estimated": true,
+      "correct_citation": true,
+      "key_fact_recall": 1.0,
+      "grounded": [
+        true
+      ]
+    },
+    {
+      "id": "o01",
+      "question": "Quantas milhas eu preciso para emitir uma passagem para Lisboa?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-5#1",
+        "art-10#1",
+        "art-7#1",
+        "art-6#1",
+        "art-5#4"
+      ],
+      "kept": [],
+      "latency_s": 4.117823000000499,
+      "llm_calls": 1,
+      "input_tokens": 1343,
+      "output_tokens": 216,
+      "cost_brl": 0.001335073,
+      "estimated": true,
+      "grounded": []
+    },
+    {
+      "id": "o02",
+      "question": "Qual é a regra da União Europeia para compensação por atraso de voo?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-30#1",
+        "art-23#1",
+        "art-24#1",
+        "art-21#2",
+        "art-21#1"
+      ],
+      "kept": [],
+      "latency_s": 4.004778800001077,
+      "llm_calls": 1,
+      "input_tokens": 1483,
+      "output_tokens": 233,
+      "cost_brl": 0.001459048,
+      "estimated": true,
+      "grounded": []
+    },
+    {
+      "id": "o03",
+      "question": "Como faço para tirar o passaporte?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-16#1",
+        "art-16#2",
+        "art-6#1",
+        "art-18#1",
+        "art-7#1"
+      ],
+      "kept": [
+        "art-16#1",
+        "art-16#2",
+        "art-6#1",
+        "art-18#1",
+        "art-7#1"
+      ],
+      "latency_s": 5.582431099999667,
+      "llm_calls": 2,
+      "input_tokens": 3206,
+      "output_tokens": 34,
+      "cost_brl": 0.001860176,
+      "estimated": true,
+      "grounded": []
+    },
+    {
+      "id": "o04",
+      "question": "Qual companhia aérea tem mais atrasos no Brasil?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-21#2",
+        "art-20#4",
+        "art-20#2",
+        "art-21#1",
+        "art-20#1"
+      ],
+      "kept": [],
+      "latency_s": 3.7678465000026335,
+      "llm_calls": 1,
+      "input_tokens": 1629,
+      "output_tokens": 160,
+      "cost_brl": 0.001338379,
+      "estimated": true,
+      "grounded": []
+    },
+    {
+      "id": "o05",
+      "question": "Posso levar power bank na bagagem despachada?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-17#2",
+        "art-14#1",
+        "art-17#1",
+        "art-13#1",
+        "art-15#1"
+      ],
+      "kept": [
+        "art-13#1"
+      ],
+      "latency_s": 7.62603659999877,
+      "llm_calls": 2,
+      "input_tokens": 2082,
+      "output_tokens": 315,
+      "cost_brl": 0.002015007,
+      "estimated": true,
+      "grounded": []
+    },
+    {
+      "id": "o06",
+      "question": "Quanto custa a taxa de embarque no aeroporto de Guarulhos?",
+      "should_abstain": true,
+      "abstained": true,
+      "answer": "Não encontrei isso na Resolução ANAC nº 400/2016.",
+      "citations": [],
+      "retrieved": [
+        "art-4#1",
+        "art-10#1",
+        "art-5#1",
+        "art-17#2",
+        "art-17#1"
+      ],
+      "kept": [
+        "art-4#1",
+        "art-10#1",
+        "art-5#1"
+      ],
+      "latency_s": 5.98104339999918,
+      "llm_calls": 2,
+      "input_tokens": 2966,
+      "output_tokens": 28,
+      "cost_brl": 0.001711406,
+      "estimated": true,
+      "grounded": []
+    }
+  ],
+  "rescored": "2026-12-17T17:52:27+00:00"
+}
