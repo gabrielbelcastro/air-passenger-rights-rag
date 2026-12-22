@@ -26,7 +26,9 @@ DEFAULT_MODEL = "claude-haiku-5-5"
 # USD per 1M tokens, Anthropic list price for prompts up to 100K tokens (checked 2026-12-17).
 PRICES_USD_PER_MTOK: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-6": (2.00, 10.00),
     "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-6": (4.00, 20.00),
     "claude-opus-5-5": (4.00, 20.00),
 }
 
