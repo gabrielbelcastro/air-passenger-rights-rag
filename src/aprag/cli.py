@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--embed", choices=sorted(PRESETS), default=None, help="embedding preset")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("ingest", help="(re)build the pgvector table from data/res400_compilado.txt")
+    sub.add_parser("ingest", help="(re)build the pgvector table from the packaged regulation text")
 
     p_search = sub.add_parser("search", help="retrieval only, no LLM")
     p_search.add_argument("question")

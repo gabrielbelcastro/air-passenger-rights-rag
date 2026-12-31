@@ -40,7 +40,7 @@ flowchart LR
 
 | piece | choice | why |
 |---|---|---|
-| corpus | [official compiled text](data/SOURCE.md) of Res. 400/2016, 50 articles + annex | public domain (Lei 9.610/98, art. 8º, IV), changed twice in 2026 |
+| corpus | [official compiled text](src/aprag/data/SOURCE.md) of Res. 400/2016, 50 articles + annex | public domain (Lei 9.610/98, art. 8º, IV), changed twice in 2026 |
 | chunking | by article; long articles split at § / item boundaries, caput repeated in every part | a paragraph never loses the sentence it qualifies; 74 chunks |
 | embeddings | `google/embeddinggemma-300m` via FastEmbed (ONNX, CPU) | 2048-token window; MiniLM's 128-token window cuts 48 of the 74 chunks, and it scored hit@5 0.77 vs 0.97 |
 | store | PostgreSQL 17 + pgvector, `langchain-postgres` v2 | one table per embedding model; full-text column kept for the hybrid experiments |
@@ -171,21 +171,21 @@ Both were confirmed in the installed source and are covered by `tests/test_store
 - Art. 27 item I was revoked in 2026 and the compiled text keeps only "(Revogado…)", so the
   former rule is not answerable from this corpus.
 - Questions are single-turn; there is no conversation memory.
-- Not legal advice. The regulation changes; see [data/SOURCE.md](data/SOURCE.md) to refresh it.
+- Not legal advice. The regulation changes; see [SOURCE.md](src/aprag/data/SOURCE.md) to refresh it.
 
 ## Layout
 
 ```
 src/aprag/      corpus parsing, embeddings, pgvector store, LLM backends, LangGraph agent, CLI
+src/aprag/data/ compiled regulation text and its provenance, shipped in the package
 evals/          golden set, retrieval and generation evals, results
 tests/          unit tests (no network) and pgvector integration tests (marker: db)
 scripts/        corpus download
-data/           compiled regulation text and its provenance
 ```
 
 ## License
 
-Code: MIT. The regulation text is public domain in Brazil (see [data/SOURCE.md](data/SOURCE.md)).
+Code: MIT. The regulation text is public domain in Brazil (see [SOURCE.md](src/aprag/data/SOURCE.md)).
 EmbeddingGemma is distributed under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms),
 which apply when you download it.
 

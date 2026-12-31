@@ -5,6 +5,7 @@ Uses the small MiniLM preset so the test stays fast; the evals use the default p
 
 import os
 
+import psycopg
 import pytest
 
 from aprag.corpus import build_chunks
@@ -41,6 +42,19 @@ def test_library_full_text_ands_every_word_and_finds_nothing(store):
     # plainto_tsquery requires every lexeme: a natural-language question matches no chunk.
     assert store.sparse(NATURAL_QUESTION, operator="and") == []
     assert len(store.sparse(NATURAL_QUESTION, operator="or")) > 0
+
+
+def test_search_survives_a_database_restart(store):
+    """A restart closes every open connection. The pool must notice instead of handing out a dead one."""
+    assert store.search(NATURAL_QUESTION, k=1)  # leaves an open connection in the pool
+    with psycopg.connect(os.environ["DATABASE_URL"].replace("+psycopg", "", 1)) as conn:
+        closed = conn.execute(
+            "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
+            "WHERE datname = current_database() AND pid <> pg_backend_pid() "
+            "AND backend_type = 'client backend'"
+        ).fetchall()
+    assert closed, "no pooled connection was open, so this test would prove nothing"
+    assert store.search(NATURAL_QUESTION, k=1)
 
 
 def test_all_modes_return_k_hits(store):

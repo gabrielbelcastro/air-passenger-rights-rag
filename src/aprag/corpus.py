@@ -12,7 +12,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-CORPUS_PATH = Path(__file__).resolve().parents[2] / "data" / "res400_compilado.txt"
+CORPUS_PATH = Path(__file__).resolve().parent / "data" / "res400_compilado.txt"
 SOURCE_NAME = "Resolução ANAC nº 400/2016"
 
 _ARTICLE_RE = re.compile(r"^Art\.\s*(\d+(?:-[A-Z])?)\s*[º°o]?\.?\s*(.*)$")

@@ -95,7 +95,9 @@ class Store:
         self.preset = preset if isinstance(preset, EmbeddingPreset) else get_preset(preset)
         self.url = url or database_url()
         self.table = table_name(self.preset)
-        self.engine = PGEngine.from_connection_string(url=self.url)
+        # pre_ping tests a pooled connection before use, so a database restart costs a reconnect
+        # instead of a failed question.
+        self.engine = PGEngine.from_connection_string(url=self.url, pool_pre_ping=True)
         self._embeddings: FastEmbedEmbeddings | None = None
         self._vs: PGVectorStore | None = None
 

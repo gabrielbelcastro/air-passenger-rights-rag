@@ -51,6 +51,12 @@ jobs:
           uv run ruff format --check .
       - name: Tests (unit + pgvector integration)
         run: uv run pytest -q
+      - name: Installed package carries the regulation text
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP"
+          uv run --isolated --no-project --python 3.12 --with dist/*.whl \
+            python -c "from aprag.corpus import build_chunks; assert len(build_chunks()) == 74"
       - name: Retrieval eval (gate on hit@5)
         run: >-
           uv run python evals/run_retrieval.py --embed gemma minilm --ingest
