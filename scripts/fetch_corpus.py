@@ -4,8 +4,8 @@ Usage:
     uv run python scripts/fetch_corpus.py              # download from ANAC
     uv run python scripts/fetch_corpus.py --html f.html  # parse a saved copy
 
-Writes data/res400_compilado.txt (one paragraph per line) and prints the
-SHA-256 of the raw HTML so data/SOURCE.md can record exactly what was used.
+Writes src/aprag/data/res400_compilado.txt (one paragraph per line) and prints the
+SHA-256 of the raw HTML so src/aprag/data/SOURCE.md can record exactly what was used.
 """
 
 from __future__ import annotations
